@@ -9,19 +9,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/site.css?v=depth">
-  <script type="module" src="./assets/site.js?v=depth"></script>
+  <link rel="stylesheet" href="./assets/site.css?v=guide">
+  <script type="module" src="./assets/site.js?v=guide"></script>
 </head>
 <body class="bg-[#f5f8ff] text-[#10224b] antialiased">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="shell flex items-center justify-between gap-5">
+    <div class="shell masthead flex items-center justify-between gap-5">
       <a class="brand" href="#top" aria-label="AE Migration home"><span class="brand-mark" aria-hidden="true">↗</span>AE Migration</a>
-      <nav aria-label="Main navigation" class="hidden items-center gap-8 md:flex">
-        <a href="#services">Visa pathways</a><a href="#process">How it works</a><a href="#adviser">Your adviser</a><a href="#resources">Resources</a>
-      </nav>
-      <a class="button button-outline" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+      <div class="utility-links flex items-center gap-5"><a class="hidden sm:inline" href="#resources">Official resources</a><a class="button button-primary" href="#contact">Contact us <span aria-hidden="true">↗</span></a></div>
     </div>
+    <nav aria-label="Main navigation" class="shell category-nav">
+      <a href="#path-visit">Visit</a><a href="#path-study">Study</a><a href="#path-work">Work</a><a href="#path-partner">Partners</a><a href="#adviser">Your adviser</a>
+    </nav>
   </header>
   <main id="main">
     <div class="hero-backdrop">
@@ -50,24 +50,25 @@
       </div>
     </section>
     </div>
-    <section id="services" class="section-band">
-      <div class="shell">
-        <p class="eyebrow"><span></span>Visa pathways</p>
-        <h2>What brings you to New Zealand?</h2>
-        <div class="pathways mt-8" data-pathways>
-          <div class="pathway-controls grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="Visa pathways" hidden>
-            <button type="button" id="tab-study" aria-controls="path-study"><span aria-hidden="true">✦</span> Study</button>
-            <button type="button" id="tab-work" aria-controls="path-work"><span aria-hidden="true">↗</span> Work</button>
-            <button type="button" id="tab-visit" aria-controls="path-visit"><span aria-hidden="true">◎</span> Visit</button>
-            <button type="button" id="tab-partner" aria-controls="path-partner"><span aria-hidden="true">◇</span> Join your partner</button>
+    <section id="services" class="visa-finder">
+      <div class="finder-band">
+        <div class="shell">
+          <h2>Explore visa pathways</h2>
+          <div class="finder-controls" hidden>
+            <label for="visa-purpose">I’m coming to New Zealand to</label>
+            <select id="visa-purpose" aria-controls="visa-results">
+              <option value="path-visit">Visit</option><option value="path-study">Study</option><option value="path-work">Work</option><option value="path-partner">Join my partner</option>
+            </select>
           </div>
+        </div>
+      </div>
+      <div class="shell finder-results" id="visa-results" aria-live="polite">
           <div class="pathway-panels">
             <article class="pathway-panel" id="path-study"><div><h3>Study in New Zealand</h3><p>Compare courses and education providers, then prepare your student visa application.</p></div><a class="button button-white" href="#student-visa">Student visa support <span aria-hidden="true">↓</span></a></article>
             <article class="pathway-panel" id="path-work"><div><h3>Work in New Zealand</h3><p>Discuss your employment plans, any job offer and the work visa options that may fit.</p></div><a class="button button-white" href="#contact">Ask about work visas <span aria-hidden="true">↗</span></a></article>
             <article class="pathway-panel" id="path-visit"><div><h3>Visit New Zealand</h3><p>Plan a holiday or a visit with friends or family and discuss what evidence you may need.</p></div><a class="button button-white" href="#contact">Ask about visitor visas <span aria-hidden="true">↗</span></a></article>
             <article class="pathway-panel" id="path-partner"><div><h3>Join your partner</h3><p>Explore partnership visa options and discuss what documents can support your application.</p></div><a class="button button-white" href="#contact">Ask about partner visas <span aria-hidden="true">↗</span></a></article>
           </div>
-        </div>
       </div>
     </section>
     <section id="process" class="shell section-pad">
@@ -159,9 +160,12 @@
       </div>
     </section>
   </main>
-  <footer class="shell footer flex flex-wrap items-center justify-between gap-5">
-    <div><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">↗</span>AE Migration</a><p>AE Migration Limited · Trading as VAC Global Education</p></div>
-    <div class="flex flex-wrap gap-5"><a href="#services">Visa pathways</a><a href="#process">How it works</a><a href="#adviser">Your adviser</a><a href="#contact">Contact</a></div>
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">↗</span>AE Migration</a><p>AE Migration Limited · Trading as VAC Global Education</p><a class="footer-directory" href="https://www.immigration.govt.nz/visas/">Open the official visa directory <span aria-hidden="true">↗</span></a></div>
+      <div><h2>Visa pathways</h2><a href="#path-visit">Visit</a><a href="#path-study">Study</a><a href="#path-work">Work</a><a href="#path-partner">Join your partner</a></div>
+      <div><h2>Plan your next step</h2><a href="#process">How it works</a><a href="#prepare">Prepare for an enquiry</a><a href="#resources">Official resources</a><a href="#questions">FAQs</a><a href="#contact">Contact</a></div>
+    </div>
   </footer>
 </body>
 </html>

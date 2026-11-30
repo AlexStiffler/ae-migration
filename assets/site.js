@@ -27,37 +27,34 @@ function resetTilt() {
 scene.addEventListener('pointerleave', resetTilt);
 motion.addEventListener('change', resetTilt);
 
-const tablist = document.querySelector('.pathway-controls');
-const tabs = [...tablist.querySelectorAll('button')];
-const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+const purpose = document.querySelector('#visa-purpose');
+const panels = [...document.querySelectorAll('.pathway-panel')];
+const pathwayIds = new Set(panels.map(panel => panel.id));
 
-function selectPathway(index, focus = false) {
-  tabs.forEach((tab, position) => {
-    const selected = position === index;
-    tab.setAttribute('aria-selected', String(selected));
-    tab.tabIndex = selected ? 0 : -1;
-    panels[position].hidden = !selected;
-  });
-  if (focus) tabs[index].focus();
+function selectPathway(id) {
+  purpose.value = id;
+  panels.forEach(panel => { panel.hidden = panel.id !== id; });
 }
 
-tablist.setAttribute('role', 'tablist');
-tabs.forEach((tab, index) => {
-  tab.setAttribute('role', 'tab');
-  panels[index].setAttribute('role', 'tabpanel');
-  panels[index].setAttribute('aria-labelledby', tab.id);
-  tab.addEventListener('click', () => selectPathway(index));
-  tab.addEventListener('keydown', event => {
-    const targets = {
-      ArrowLeft: (index + tabs.length - 1) % tabs.length,
-      ArrowRight: (index + 1) % tabs.length,
-      Home: 0,
-      End: tabs.length - 1,
-    };
-    if (!Object.hasOwn(targets, event.key)) return;
-    event.preventDefault();
-    selectPathway(targets[event.key], true);
-  });
+function selectFromLocation() {
+  const id = window.location.hash.slice(1);
+  if (pathwayIds.has(id)) {
+    selectPathway(id);
+    document.getElementById(id).scrollIntoView({ behavior: 'instant' });
+  }
+}
+
+selectPathway(pathwayIds.has(location.hash.slice(1)) ? location.hash.slice(1) : purpose.value);
+purpose.closest('.finder-controls').hidden = false;
+
+purpose.addEventListener('change', () => {
+  selectPathway(purpose.value);
+  if (pathwayIds.has(location.hash.slice(1))) {
+    history.replaceState(history.state, '', '#' + purpose.value);
+  }
 });
-selectPathway(0);
-tablist.hidden = false;
+
+document.querySelectorAll('a[href^="#path-"]').forEach(link => {
+  link.addEventListener('click', () => selectPathway(link.hash.slice(1)));
+});
+window.addEventListener('hashchange', selectFromLocation);
