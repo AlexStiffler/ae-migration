@@ -1,0 +1,12 @@
+{
+  "name": "ae-migration",
+  "version": "1.0.0",
+  "description": "AE Migration New Zealand landing page",
+  "scripts": {
+    "build": "tailwindcss -i styles.css -o assets/site.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
