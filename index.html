@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/site.css?v=auckland">
-  <script type="module" src="./assets/site.js"></script>
+  <link rel="stylesheet" href="./assets/site.css?v=depth">
+  <script type="module" src="./assets/site.js?v=depth"></script>
 </head>
 <body class="bg-[#f5f8ff] text-[#10224b] antialiased">
   <a class="skip" href="#main">Skip to content</a>
@@ -18,42 +18,55 @@
     <div class="shell flex items-center justify-between gap-5">
       <a class="brand" href="#top" aria-label="AE Migration home"><span class="brand-mark" aria-hidden="true">↗</span>AE Migration</a>
       <nav aria-label="Main navigation" class="hidden items-center gap-8 md:flex">
-        <a href="#services">Visa pathways</a><a href="#process">How it works</a><a href="#adviser">Your adviser</a><a href="#questions">FAQs</a>
+        <a href="#services">Visa pathways</a><a href="#process">How it works</a><a href="#adviser">Your adviser</a><a href="#resources">Resources</a>
       </nav>
       <a class="button button-outline" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
     </div>
   </header>
   <main id="main">
+    <div class="hero-backdrop">
     <section id="top" class="hero shell">
-      <div class="hero-scene" data-scene>
-        <div class="landscape">
-          <img src="./assets/auckland.webp" alt="Illustration of Auckland’s skyline and Sky Tower across Waitematā Harbour" width="1440" height="960" fetchpriority="high">
-          <span class="landscape-caption">Auckland / Waitematā Harbour</span>
-        </div>
         <div class="hero-content">
           <p class="eyebrow"><span></span>Auckland, New Zealand</p>
           <h1>Your next step<br><em>in New Zealand.</em></h1>
           <p class="hero-copy">Get guidance on coming to New Zealand to study, work, visit or join your partner.</p>
           <div class="flex flex-wrap gap-3">
-            <a class="button button-white" href="#contact">Discuss your plans <span aria-hidden="true">↗</span></a>
-            <a class="button hero-secondary" href="#services">Explore visa pathways <span aria-hidden="true">↓</span></a>
+            <a class="button button-primary" href="#services">Explore visa pathways <span aria-hidden="true">↓</span></a>
+            <a class="button button-outline" href="#contact">Discuss your plans <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <a class="adviser-float" href="#adviser">
-          <span class="badge-icon" aria-hidden="true">✓</span>
-          <span><strong>Ashish Sharma</strong><small>Immigration adviser · 201900545</small></span><span class="float-arrow" aria-hidden="true">↗</span>
-        </a>
+      <div class="hero-scene" data-scene>
+        <div class="scene-plane" id="auckland-view">
+          <div class="landscape">
+            <img src="./assets/auckland.webp" alt="Illustration of Auckland’s skyline and Sky Tower across Waitematā Harbour" width="1440" height="960" fetchpriority="high">
+            <span class="landscape-caption">Auckland / Waitematā Harbour</span>
+          </div>
+          <a class="adviser-float" href="#adviser">
+            <span class="badge-icon" aria-hidden="true">✓</span>
+            <span><strong>Ashish Sharma</strong><small>Immigration adviser · 201900545</small></span><span class="float-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <button class="view-toggle" type="button" aria-controls="auckland-view" aria-pressed="false" hidden><span aria-hidden="true">◇</span> Tilt skyline</button>
       </div>
     </section>
+    </div>
     <section id="services" class="section-band">
       <div class="shell">
         <p class="eyebrow"><span></span>Visa pathways</p>
         <h2>What brings you to New Zealand?</h2>
-        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <article class="service-card"><div class="tile" aria-hidden="true">✦</div><h3>Study</h3><p>Compare courses and education providers, then prepare your student visa application.</p><a class="text-link" href="#student-visa">Student visa support <span aria-hidden="true">↓</span></a></article>
-          <article class="service-card"><div class="tile" aria-hidden="true">↗</div><h3>Work</h3><p>Discuss your employment plans, any job offer and the work visa options that may fit.</p><a class="text-link" href="#contact">Ask about work visas <span aria-hidden="true">↗</span></a></article>
-          <article class="service-card"><div class="tile" aria-hidden="true">◎</div><h3>Visit</h3><p>Plan a holiday or a visit with friends or family and discuss what evidence you may need.</p><a class="text-link" href="#contact">Ask about visitor visas <span aria-hidden="true">↗</span></a></article>
-          <article class="service-card"><div class="tile" aria-hidden="true">◇</div><h3>Join your partner</h3><p>Explore partnership visa options and discuss what documents can support your application.</p><a class="text-link" href="#contact">Ask about partner visas <span aria-hidden="true">↗</span></a></article>
+        <div class="pathways mt-8" data-pathways>
+          <div class="pathway-controls grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="Visa pathways" hidden>
+            <button type="button" id="tab-study" aria-controls="path-study"><span aria-hidden="true">✦</span> Study</button>
+            <button type="button" id="tab-work" aria-controls="path-work"><span aria-hidden="true">↗</span> Work</button>
+            <button type="button" id="tab-visit" aria-controls="path-visit"><span aria-hidden="true">◎</span> Visit</button>
+            <button type="button" id="tab-partner" aria-controls="path-partner"><span aria-hidden="true">◇</span> Join your partner</button>
+          </div>
+          <div class="pathway-panels">
+            <article class="pathway-panel" id="path-study"><div><h3>Study in New Zealand</h3><p>Compare courses and education providers, then prepare your student visa application.</p></div><a class="button button-white" href="#student-visa">Student visa support <span aria-hidden="true">↓</span></a></article>
+            <article class="pathway-panel" id="path-work"><div><h3>Work in New Zealand</h3><p>Discuss your employment plans, any job offer and the work visa options that may fit.</p></div><a class="button button-white" href="#contact">Ask about work visas <span aria-hidden="true">↗</span></a></article>
+            <article class="pathway-panel" id="path-visit"><div><h3>Visit New Zealand</h3><p>Plan a holiday or a visit with friends or family and discuss what evidence you may need.</p></div><a class="button button-white" href="#contact">Ask about visitor visas <span aria-hidden="true">↗</span></a></article>
+            <article class="pathway-panel" id="path-partner"><div><h3>Join your partner</h3><p>Explore partnership visa options and discuss what documents can support your application.</p></div><a class="button button-white" href="#contact">Ask about partner visas <span aria-hidden="true">↗</span></a></article>
+          </div>
         </div>
       </div>
     </section>
@@ -117,6 +130,15 @@
           <div><dt>Registration type</dt><dd>Occupational Registration – Individual</dd></div>
         </dl>
         <a class="text-link" href="https://app.mbieregisters.govt.nz/iaa/ext/adviser/view/201900545">Check current status on the IAA register <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section id="resources" class="shell section-pad">
+      <p class="eyebrow"><span></span>Official resources</p>
+      <h2>Immigration New Zealand guides</h2>
+      <div class="mt-8 grid gap-4 md:grid-cols-3">
+        <a class="resource-card" href="https://www.immigration.govt.nz/visas/"><h3>Find and compare visas</h3><span aria-hidden="true">↗</span></a>
+        <a class="resource-card" href="https://www.immigration.govt.nz/process-to-apply/applying-for-a-visa/"><h3>How to apply</h3><span aria-hidden="true">↗</span></a>
+        <a class="resource-card" href="https://www.immigration.govt.nz/process-to-apply/applying-for-a-visa/providing-evidence-and-documents-to-support-your-visa-application/"><h3>Documents and evidence</h3><span aria-hidden="true">↗</span></a>
       </div>
     </section>
     <section id="questions" class="section-band">
